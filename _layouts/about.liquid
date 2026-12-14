@@ -116,10 +116,7 @@ layout: default
         {% assign thrust = site.data.project_thrusts | where: 'id', a.thrust | first %}
         <div class="ed-area">
           <h3 class="ed-area__h">
-            <a href="{{ thrust.url | relative_url }}">
-              {{- thrust.label }}
-              <span aria-hidden="true">&rarr;</span></a
-            >
+            <a href="{{ thrust.url | relative_url }}">{{- thrust.label }}&nbsp;<span aria-hidden="true">&rarr;</span></a>
           </h3>
           <p class="ed-area__summary">{{ a.summary }}</p>
         </div>
