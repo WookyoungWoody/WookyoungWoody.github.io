@@ -50,29 +50,33 @@ layout: default
       </div>
 
       <aside class="ed-hero__panel" aria-label="Portrait and record">
-        <div class="ed-portrait">
-          {% assign portrait_path = hero.portrait | prepend: 'assets/img/' %}
-          {%
-            include figure.liquid loading="eager" path=portrait_path class="ed-portrait__img" sizes="(min-width: 1024px) 220px, 45vw" alt="Portrait of Wookyoung Kim"
-            cache_bust=true
-          %}
+        <div class="ed-panel-body">
+          <div class="ed-portrait">
+            {% assign portrait_path = hero.portrait | prepend: 'assets/img/' %}
+            {%
+              include figure.liquid loading="eager" path=portrait_path class="ed-portrait__img" sizes="(min-width: 1024px) 200px, 40vw" alt="Portrait of Wookyoung Kim"
+              cache_bust=true
+            %}
+          </div>
+          <div class="ed-record-wrap">
+            <p class="ed-label ed-panel-label">Record</p>
+            <ul class="ed-record">
+              <li>
+                <span class="ed-record__n">{{ n_tt }}</span><span class="ed-record__l">technology transfers to industry</span>
+              </li>
+              <li>
+                {% assign n_pat_all = n_patents | plus: n_us %}
+                <span class="ed-record__n">{{ n_pat_all }}</span><span class="ed-record__l">patents ({{ n_patents }} Korea, {{ n_us }} U.S.)</span>
+              </li>
+              <li>
+                <span class="ed-record__n">{{ n_journal }}</span><span class="ed-record__l">journal papers</span>
+              </li>
+              <li>
+                <span class="ed-record__n">{{ n_sw }}</span><span class="ed-record__l">registered software programs</span>
+              </li>
+            </ul>
+          </div>
         </div>
-        <p class="ed-label ed-panel-label">Record</p>
-        <ul class="ed-record">
-          <li>
-            <span class="ed-record__n">{{ n_tt }}</span><span class="ed-record__l">technology transfers to industry</span>
-          </li>
-          <li>
-            {% assign n_pat_all = n_patents | plus: n_us %}
-            <span class="ed-record__n">{{ n_pat_all }}</span><span class="ed-record__l">patents ({{ n_patents }} Korea, {{ n_us }} U.S.)</span>
-          </li>
-          <li>
-            <span class="ed-record__n">{{ n_journal }}</span><span class="ed-record__l">journal papers</span>
-          </li>
-          <li>
-            <span class="ed-record__n">{{ n_sw }}</span><span class="ed-record__l">registered software programs</span>
-          </li>
-        </ul>
         <p class="ed-panel-foot">
           <a href="{{ '/assets/pdf/cv_academic.pdf' | relative_url }}"
             >Each item is listed in the Academic CV (PDF) <span aria-hidden="true">&rarr;</span></a

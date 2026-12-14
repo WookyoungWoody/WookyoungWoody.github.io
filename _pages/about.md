@@ -9,6 +9,7 @@ hero:
   statement: I'm a thermal engineer specializing in data center and electronics cooling, with 10+ years from two-phase heat transfer to liquid cooling for AI servers.
   roles:
     - title: Senior Researcher
+      note: Since June 2021
       unit: Heat Pump Research Center
       org: "[Korea Institute of Machinery and Materials (KIMM)](https://www.kimm.re.kr)"
     - title: Associate Professor
@@ -63,4 +64,4 @@ latest_posts:
   limit: 3
 ---
 
-At KIMM I lead liquid cooling R&D for AI servers as PI or project lead: direct liquid cooling, immersion cooling and two-phase direct-to-chip cold plates. My work began with pulsating heat pipes at KAIST (Ph.D. 2021), and I also teach at UST.
+At KIMM I lead liquid cooling R&D for AI servers as PI or project lead: direct-to-chip cooling (single-phase, two-phase) and immersion cooling. My work began with pulsating heat pipes at KAIST (Ph.D. 2021), and I also teach at UST.
