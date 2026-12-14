@@ -19,6 +19,25 @@ strong {
   color: var(--global-text-color);
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.post-title {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+// Links inside running text stay underlined: the forest accent is too close to the ink color to tell apart by hue.
+article :is(p, li, td, dd) a:not(.btn):not(.badge) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
 hr {
   border-top: 1px solid var(--global-divider-color);
 }

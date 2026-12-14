@@ -7,7 +7,7 @@
 .thrust-transfers {
   --pp-radius: 4px;
   --pp-lead: color-mix(in srgb, var(--global-theme-color) 55%, var(--global-bg-color));
-  --pp-part: color-mix(in srgb, var(--global-text-color) 45%, var(--global-bg-color));
+  --pp-part: color-mix(in srgb, var(--global-text-color) 60%, var(--global-bg-color));
   --pp-muted: color-mix(in srgb, var(--global-text-color) 70%, var(--global-bg-color));
   --pp-grad: color-mix(in srgb, var(--global-text-color) 30%, var(--global-bg-color));
 }
