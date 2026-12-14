@@ -1,6 +1,6 @@
 ---
 layout: page
-title: projects
+title: Projects
 permalink: /projects/
 description: Current and completed research projects, with my role, period, and research area for each.
 nav: true

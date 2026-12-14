@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: Senior Researcher, <a href='https://www.kimm.re.kr'>Korea Institute of Machinery and Materials (KIMM)</a> · Associate Professor, <a href='https://www.ust.ac.kr'>University of Science and Technology (UST)</a>
 

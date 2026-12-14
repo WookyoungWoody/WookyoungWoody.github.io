@@ -42,6 +42,13 @@ body.sticky-bottom-footer {
   max-width: v.$max-content-width;
 }
 
+// Wide container shared by the navbar, the footer and the editorial home page.
+.container.ed-wide {
+  max-width: 1280px;
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
+}
+
 // Profile
 .profile {
   img {

@@ -59,8 +59,21 @@
     color: var(--global-text-color);
   }
 
+  .navbar-brand.ed-wordmark {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .navbar-nav {
+    align-items: center;
+  }
+
   .navbar-nav .nav-item .nav-link {
     color: var(--global-text-color);
+    font-size: 0.95rem;
+    font-weight: 500;
 
     &:hover {
       color: var(--global-hover-color);
@@ -69,8 +82,10 @@
 
   .navbar-nav .nav-item.active > .nav-link {
     background-color: inherit;
-    font-weight: bolder;
     color: var(--global-theme-color);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
 
     &:hover {
       color: var(--global-hover-color);
@@ -169,12 +184,6 @@
 
   &:hover {
     color: var(--global-hover-color);
-  }
-}
-
-@media (min-width: 576px) {
-  #light-toggle {
-    transform: translateY(4px);
   }
 }
 
