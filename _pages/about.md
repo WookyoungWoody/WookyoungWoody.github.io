@@ -2,14 +2,67 @@
 layout: about
 title: About
 permalink: /
-subtitle: Senior Researcher, <a href='https://www.kimm.re.kr'>Korea Institute of Machinery and Materials (KIMM)</a> · Associate Professor, <a href='https://www.ust.ac.kr'>University of Science and Technology (UST)</a>
 
 description: Senior Researcher at KIMM and Associate Professor at UST, leading AI data center cooling R&D (DLC, immersion, jet impingement), with 10+ years in electronics cooling, two-phase heat transfer, and engineering software development.
 
-profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false
+hero:
+  kicker: [Thermal engineering, "Daejeon, Korea"]
+  statement: I'm a thermal engineer specializing in data center and electronics cooling, with 10+ years from two-phase heat transfer to liquid cooling for AI servers.
+  roles:
+    - title: Senior Researcher
+      org: Heat Pump Research Center, [Korea Institute of Machinery and Materials (KIMM)](https://www.kimm.re.kr)
+    - title: Associate Professor
+      note: Since September 2026
+      org: Mechanical Engineering Systems major, KIMM School, [University of Science and Technology (UST)](https://www.ust.ac.kr)
+  portrait: prof_pic.jpg
+  caption: Fig. 1 · Wookyoung Kim · Ph.D., KAIST, 2021
+
+about_section:
+  heading: From model to transfer
+  read_further:
+    - { label: Academic CV, meta: PDF, url: /assets/pdf/cv_academic.pdf }
+    - { label: CV page, meta: /cv/, url: /cv/ }
+    - { label: Projects, meta: /projects/, url: /projects/ }
+    - { label: Publications, meta: /publications/, url: /publications/ }
+  steps:
+    - step: Model
+      gist: Design tools before hardware.
+      text: Thermal design software for single- and two-phase cold plates, CFD checked against test data, and an AI-based tool that automates the design of direct liquid cooling systems.
+    - step: Build
+      gist: Loops built in-house.
+      text: Test loops for cold plates, immersion cooling and heat exchangers, vacuum and thermal interface test rigs, and complete heat pump systems, from adsorption cycles to low-GWP refrigerants.
+    - step: Test
+      gist: Data that keeps the models honest.
+      text: Thermal resistance, flow visualization and two-phase heat transfer, from chip-scale cold plates to heat exchangers and heat pumps, at room and cryogenic temperatures.
+    - step: Transfer
+      gist: Designs that leave the lab.
+      text: Technology transfers and patents with industry partners, and engineering software people use, such as the KIMMPROP property app.
+
+# Research areas follow _data/project_thrusts.yml (label and url); topics are grouped under each thrust id.
+research:
+  heading: Research areas
+  areas:
+    - thrust: datacenter
+      topics:
+        - {
+            name: Data center cooling,
+            text: "Immersion cooling, direct liquid cooling (DLC) and jet-impingement cooling for next-generation high-power servers.",
+          }
+        - { name: High-heat-flux electronics cooling, text: "CPU/GPU cold plate design and focused cooling for next-generation chips." }
+        - { name: Two-phase heat transfer, text: "Boiling, evaporation, pulsating heat pipes, vapor chambers and flow visualization." }
+    - thrust: hydrogen
+      topics:
+        - {
+            name: Heat exchangers,
+            text: "Printed circuit heat exchangers (PCHE) for cryogenic liquid hydrogen; compact heat exchanger design and optimization.",
+          }
+        - { name: Cryogenic heat transfer, text: "Liquid hydrogen vaporizer design and supercritical fluid heat transfer." }
+    - thrust: heatpump
+      topics:
+        - { name: Heat pump systems, text: "Chemisorption and adsorption heat pumps, and high-temperature heat pumps (300 °C class)." }
+        - { name: Low-GWP refrigerant systems, text: "Next-generation refrigerant development, VLE measurement and equation of state development." }
+    - thrust: software
+      summary: Thermal performance prediction tools and cross-platform apps, including the KIMMPROP property app.
 
 selected_papers: true
 social: true
@@ -25,24 +78,4 @@ latest_posts:
   limit: 3
 ---
 
-{% assign proceedings = site.data.resume.publications | where_exp: "p", "p.publisher contains 'Proceedings'" %}
-{% assign n_proc = proceedings | size %}
-{% assign n_journal = site.data.resume.publications | size | minus: n_proc %}
-{% assign n_patents = site.data.resume.certificates | where: "issuer", "Korean Intellectual Property Office" | size %}
-{% assign n_us = site.data.resume.certificates | where: "issuer", "United States Patent and Trademark Office" | size %}
-{% assign n_sw = site.data.resume.certificates | where: "issuer", "Korea Copyright Commission" | size %}
-{% assign n_tt = site.data.resume.volunteer | size %}
-
-I am a Senior Researcher at the [Heat Pump Research Center](https://www.kimm.re.kr), Korea Institute of Machinery and Materials (KIMM), leading **AI data center cooling** R&D (direct liquid cooling, immersion, jet impingement) as PI and project lead. Since September 2026 I am also an **Associate Professor** in the Mechanical Engineering Systems major of the KIMM School at the [University of Science and Technology (UST)](https://www.ust.ac.kr), Korea's national research-institute-based graduate university, where I teach and advise M.S. and Ph.D. students. My 10+ years in electronics cooling and two-phase heat transfer began with pulsating heat pipes at [KAIST](https://www.kaist.ac.kr) (Ph.D. 2021, advised by [Prof. Sung Jin Kim](https://scholar.google.com/citations?user=1YqQxnkAAAAJ)).
-
-I combine hands-on experimental expertise, including cryogenic tests of liquid-hydrogen heat exchangers with liquid nitrogen down to -185°C at 21 MPa (design targets: -220°C and 100 MPa), with production-grade engineering software development (Python, FastAPI, React Native). Lab-to-market record: **{{ n_tt }} technology transfers** to industry, **{{ n_patents }} domestic + {{ n_us }} U.S. patents**, **{{ n_journal }} journal papers**, and **{{ n_sw }} registered software programs** ([academic CV](/assets/pdf/cv_academic.pdf)).
-
-My research focuses on **thermal engineering** with applications in:
-
-- **Data center cooling**: immersion cooling, direct liquid cooling (DLC), jet-impingement cooling for next-generation high-power servers
-- **High-heat-flux electronics cooling**: CPU/GPU cold plate design, focused cooling for next-generation chips
-- **Heat exchangers**: Printed Circuit Heat Exchangers (PCHE) for cryogenic liquid hydrogen, compact heat exchanger design & optimization
-- **Heat pump systems**: chemisorption/adsorption heat pumps, high-temperature heat pumps (300°C class)
-- **Low GWP refrigerant systems**: next-generation eco-friendly refrigerant development, VLE measurement, equation of state development
-- **Two-phase heat transfer**: boiling, evaporation, pulsating heat pipes, vapor chambers, flow visualization
-- **Cryogenic heat transfer**: liquid hydrogen vaporizer design, supercritical fluid heat transfer
+At KIMM I lead liquid cooling R&D for AI servers as PI or project lead: direct liquid cooling, immersion cooling and two-phase direct-to-chip cold plates. My work began with pulsating heat pipes at KAIST (Ph.D. 2021), and since September 2026 I also teach at UST as an Associate Professor. I take each design from model to transfer.
