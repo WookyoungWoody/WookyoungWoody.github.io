@@ -1,17 +1,25 @@
 /*******************************************************************************
- * Editorial home page (site redesign phase 1, design pack web-editorial-confidence)
+ * Editorial home page (site redesign, design pack web-editorial-confidence)
  *
  * Production notes: the deploy re-minifies this CSS with CSSminify2 and runs PurgeCSS.
  * No calc() mixes var() with + or -, and no attribute selector value holds a space.
+ * The heading typeface comes from --ed-serif (set in _themes.scss).
  ******************************************************************************/
-
-$ed-display: "Fraunces", Georgia, "Times New Roman", serif;
 
 .ed-home {
   overflow-x: clip;
 }
 
 /* ---------- shared pieces ---------- */
+
+// One label style for every small heading on the page (section labels, the record label).
+.ed-label {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--global-text-color-light);
+}
 
 .ed-btn {
   display: inline-flex;
@@ -54,7 +62,7 @@ $ed-display: "Fraunces", Georgia, "Times New Roman", serif;
   text-underline-offset: 0.3em;
 }
 
-/* section head: number tab, kicker, heading, optional link */
+/* section head: accent tab, label, heading, optional link */
 .ed-section {
   padding: clamp(72px, 9vw, 128px) 0;
 }
@@ -80,27 +88,13 @@ $ed-display: "Fraunces", Georgia, "Times New Roman", serif;
   }
 }
 
-.ed-sh__k {
-  margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-
-  i {
-    font-family: $ed-display;
-    font-size: 1.05rem;
-    font-weight: 400;
-    margin-right: 0.6rem;
-  }
-}
-
 .ed-sh__h {
   margin: 0;
-  font-family: $ed-display;
+  font-family: var(--ed-serif);
   font-size: clamp(1.9rem, 3.2vw, 2.875rem);
   font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -110,6 +104,11 @@ $ed-display: "Fraunces", Georgia, "Times New Roman", serif;
   color: var(--global-theme-color);
   text-decoration: underline;
   text-underline-offset: 0.3em;
+}
+
+// Content under a section head starts at the heading's column (3 of 12).
+.ed-indent {
+  margin-left: 25%;
 }
 
 /* ---------- hero ---------- */
@@ -122,30 +121,16 @@ $ed-display: "Fraunces", Georgia, "Times New Roman", serif;
 .ed-hero__text {
   display: flex;
   flex-direction: column;
-  padding: 56px 56px 56px 0;
-}
-
-.ed-kicker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 14px;
-  margin: 0 0 28px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-
-  span + span {
-    padding-left: 14px;
-    border-left: 1px solid var(--global-divider-color);
-  }
+  padding: 64px 56px 56px 0;
 }
 
 .ed-name {
   margin: 0 0 40px;
-  font-family: $ed-display;
-  font-size: clamp(3.25rem, 7.2vw, 6.75rem);
+  font-family: var(--ed-serif);
+  font-size: clamp(3.25rem, 6.6vw, 6rem);
   font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 
 .ed-roles {
@@ -155,17 +140,17 @@ $ed-display: "Fraunces", Georgia, "Times New Roman", serif;
 
 .ed-roles__row {
   display: grid;
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
   gap: 24px;
   padding: 14px 0;
   border-bottom: 1px solid var(--global-divider-color);
 
   dt {
     margin: 0;
-    font-family: $ed-display;
+    font-family: var(--ed-serif);
     font-size: 1.15rem;
     font-weight: 500;
-    line-height: 1.3;
+    line-height: 1.35;
 
     span {
       display: block;
@@ -190,6 +175,12 @@ $ed-display: "Fraunces", Georgia, "Times New Roman", serif;
   }
 }
 
+// Unit on its own line, institution below it (owner request).
+span.ed-roles__unit,
+span.ed-roles__org {
+  display: block;
+}
+
 .ed-statement {
   max-width: 34em;
   margin: 0 0 40px;
@@ -202,14 +193,14 @@ $ed-display: "Fraunces", Georgia, "Times New Roman", serif;
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 28px;
-  margin: auto 0 0;
+  margin: 0;
 }
 
-/* forest panel bleeding to the right edge of the viewport */
+/* forest panel bleeding to the right edge of the viewport: portrait, then the record */
 .ed-hero__panel {
   display: flex;
   flex-direction: column;
-  padding: 44px 0 40px 48px;
+  padding: 48px 0 40px 48px;
   background: var(--ed-panel);
   box-shadow: 0 0 0 100vmax var(--ed-panel);
   clip-path: inset(0 -100vmax 0 0);
@@ -224,22 +215,9 @@ $ed-display: "Fraunces", Georgia, "Times New Roman", serif;
   }
 }
 
-.ed-panel-kicker {
-  margin: 0 0 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--ed-on-panel-rule);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .ed-portrait {
-  display: grid;
-  grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
-  gap: 22px;
-  align-items: end;
-  margin-bottom: 28px;
+  width: min(15rem, 62%);
+  margin-bottom: 32px;
 
   figure {
     margin: 0;
@@ -252,12 +230,9 @@ $ed-display: "Fraunces", Georgia, "Times New Roman", serif;
   }
 }
 
-p.ed-portrait__cap {
-  margin: 0;
-  font-family: $ed-display;
-  font-style: italic;
-  font-size: 0.95rem;
-  line-height: 1.5;
+.ed-hero__panel p.ed-panel-label {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ed-on-panel-rule);
   color: var(--ed-on-panel-muted);
 }
 
@@ -271,24 +246,21 @@ p.ed-portrait__cap {
 
   li {
     padding: 16px 0 18px;
+  }
+
+  li:nth-child(n + 3) {
     border-top: 1px solid var(--ed-on-panel-rule);
   }
 }
 
 .ed-record__n {
   display: block;
-  font-family: $ed-display;
+  font-family: var(--ed-serif);
   font-size: clamp(2.5rem, 3.6vw, 3.25rem);
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.02em;
   font-variant-numeric: lining-nums;
-
-  small {
-    font-size: 0.55em;
-    margin: 0 0.08em;
-    vertical-align: 0.35em;
-  }
 }
 
 span.ed-record__l {
@@ -310,58 +282,18 @@ span.ed-record__l {
   }
 }
 
-/* ---------- 01 about ---------- */
+/* ---------- about ---------- */
 
-.ed-about {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-  gap: 32px;
+.ed-lead {
   margin-bottom: 64px;
-}
 
-.ed-further {
-  align-self: start;
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--global-text-color);
+  p {
+    max-width: 35em;
+    margin: 0 0 1em;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    text-wrap: pretty;
   }
-
-  li a {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 11px 0;
-    border-bottom: 1px solid var(--global-divider-color);
-    color: var(--global-text-color);
-    font-size: 0.9375rem;
-    text-decoration: none;
-
-    &:hover span:first-child {
-      color: var(--global-theme-color);
-      text-decoration: underline;
-    }
-  }
-}
-
-p.ed-further__k {
-  margin: 0 0 10px;
-  font-size: 0.8125rem;
-  color: var(--global-text-color-light);
-}
-
-span.ed-further__m {
-  color: var(--global-text-color-light);
-}
-
-.ed-lead p {
-  max-width: 35em;
-  margin: 0 0 1em;
-  font-size: 1.125rem;
-  line-height: 1.7;
-  text-wrap: pretty;
 }
 
 /* four-step hairline rail */
@@ -375,7 +307,7 @@ span.ed-further__m {
 
   li {
     position: relative;
-    padding: 20px 24px 8px 0;
+    padding: 22px 24px 8px 0;
 
     &::before {
       content: "";
@@ -399,23 +331,16 @@ span.ed-further__m {
   }
 
   h3 {
-    margin: 2px 0 10px;
+    margin: 0 0 10px;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--global-divider-color);
     font-size: 1.625rem;
   }
 }
 
-span.ed-rail__n {
-  font-family: $ed-display;
-  font-style: italic;
-  font-size: 0.95rem;
-  color: var(--global-text-color-light);
-}
-
 p.ed-rail__gist {
   margin: 0 0 8px;
-  font-family: $ed-display;
+  font-family: var(--ed-serif);
   font-size: 1.2rem;
   font-weight: 500;
   line-height: 1.3;
@@ -429,7 +354,7 @@ p.ed-rail__text {
   color: var(--global-text-color-light);
 }
 
-/* ---------- 02 research (forest band) ---------- */
+/* ---------- research (forest band) ---------- */
 
 .ed-band {
   background: var(--ed-panel);
@@ -442,6 +367,10 @@ p.ed-rail__text {
   h3,
   a {
     color: var(--ed-on-panel);
+  }
+
+  p.ed-label {
+    color: var(--ed-on-panel-muted);
   }
 
   .ed-sh {
@@ -457,7 +386,7 @@ p.ed-rail__text {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
   gap: 32px;
-  padding: 26px 0;
+  padding: 24px 0;
   border-top: 1px solid var(--ed-on-panel-rule);
 }
 
@@ -478,49 +407,17 @@ p.ed-rail__text {
   }
 }
 
-.ed-topics {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 5fr);
-    gap: 20px;
-    padding: 4px 0 18px;
-  }
-
-  li + li {
-    padding-top: 18px;
-    border-top: 1px solid var(--ed-on-panel-rule);
-  }
-}
-
-span.ed-topics__n {
-  font-family: $ed-display;
-  font-style: italic;
+.ed-band p.ed-area__summary {
+  max-width: 44em;
+  margin: 4px 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
   color: var(--ed-on-panel-muted);
 }
 
-span.ed-topics__name {
-  font-family: $ed-display;
-  font-size: 1.2rem;
-  line-height: 1.35;
-}
-
-span.ed-topics__text,
-p.ed-area__summary {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--ed-on-panel-muted);
-}
-
-/* ---------- 03 selected publications (home only; bib.liquid stays shared) ---------- */
+/* ---------- selected publications (home only; bib.liquid stays shared until phase 2) ---------- */
 
 .page-home .ed-pubs {
-  margin-left: 25%;
-
   .publications {
     margin-top: 0;
   }
@@ -543,7 +440,7 @@ p.ed-area__summary {
       flex: 0 0 5.5rem;
       max-width: 5.5rem;
       margin: 0;
-      padding: 2px 0 0;
+      padding: 3px 0 0;
 
       abbr.badge {
         width: auto !important;
@@ -552,10 +449,10 @@ p.ed-area__summary {
         background: transparent !important;
         box-shadow: none;
         color: var(--global-text-color-light) !important;
-        font-family: $ed-display;
-        font-size: 1rem;
-        font-style: italic;
-        font-weight: 400;
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
         text-align: left;
 
         a {
@@ -572,7 +469,7 @@ p.ed-area__summary {
     }
 
     li .title {
-      font-family: $ed-display;
+      font-family: var(--ed-serif);
       font-size: 1.2rem;
       font-weight: 500;
       line-height: 1.35;
@@ -612,7 +509,7 @@ p.ed-area__summary {
   }
 }
 
-/* ---------- 04 contact ---------- */
+/* ---------- contact ---------- */
 
 .ed-contact {
   padding-top: 0;
@@ -629,12 +526,12 @@ p.ed-area__summary {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  margin: 0;
+  gap: 18px;
 
-  span {
-    color: var(--global-text-color-light);
-    font-size: 0.9375rem;
+  p {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 }
 
@@ -669,7 +566,7 @@ p.ed-area__summary {
   }
 
   .ed-hero__text {
-    padding: 40px 0 44px;
+    padding: 44px 0;
   }
 
   .ed-hero__panel {
@@ -686,18 +583,13 @@ p.ed-area__summary {
     grid-column: 1 / -1;
   }
 
-  .ed-about,
+  .ed-indent {
+    margin-left: 0;
+  }
+
   .ed-area {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  .ed-further {
-    order: 2;
-  }
-
-  .page-home .ed-pubs {
-    margin-left: 0;
+    gap: 6px;
   }
 
   .ed-contact__body {
@@ -726,14 +618,6 @@ p.ed-area__summary {
     }
   }
 
-  .ed-topics li {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-
-    span.ed-topics__text {
-      grid-column: 2;
-    }
-  }
-
   .ed-roles__row {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
@@ -742,8 +626,7 @@ p.ed-area__summary {
 
 @media (max-width: 640px) {
   .ed-portrait {
-    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
-    gap: 16px;
+    width: min(13rem, 60%);
   }
 
   .ed-record {
