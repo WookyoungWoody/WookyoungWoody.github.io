@@ -79,7 +79,7 @@ ninja.data = [{
         title: 'ORCID',
         section: 'Socials',
         handler: () => {
-          window.open("https://orcid.org/0009-0000-8038-7619", "_blank");
+          window.open("https://orcid.org/0009-0000-8038-7169", "_blank");
         },
       },{
         id: 'social-linkedin',
