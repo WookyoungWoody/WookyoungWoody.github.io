@@ -79,7 +79,9 @@ layout: default
           </li>
         </ul>
         <p class="ed-panel-foot">
-          <a href="{{ '/assets/pdf/cv_academic.pdf' | relative_url }}">Full record in the Academic CV (PDF) <span aria-hidden="true">&rarr;</span></a>
+          <a href="{{ '/assets/pdf/cv_academic.pdf' | relative_url }}"
+            >Each item is listed in the Academic CV (PDF) <span aria-hidden="true">&rarr;</span></a
+          >
         </p>
       </aside>
     </div>
@@ -136,7 +138,10 @@ layout: default
         {% assign thrust = site.data.project_thrusts | where: 'id', a.thrust | first %}
         <div class="ed-area">
           <h3 class="ed-area__h">
-            <a href="{{ thrust.url | relative_url }}">{{ thrust.label }}</a>
+            <a href="{{ thrust.url | relative_url }}">
+              {{- thrust.label }}
+              <span aria-hidden="true">&rarr;</span></a
+            >
           </h3>
           {% if a.topics %}
             <ol class="ed-topics">

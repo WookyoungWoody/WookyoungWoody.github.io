@@ -181,6 +181,12 @@ $ed-display: "Fraunces", Georgia, "Times New Roman", serif;
     margin: 0;
     font-size: 0.9375rem;
     line-height: 1.55;
+
+    a {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
   }
 }
 
@@ -461,11 +467,13 @@ p.ed-rail__text {
   line-height: 1.25;
 
   a {
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: var(--ed-on-panel-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
 
     &:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
+      text-decoration-color: var(--ed-on-panel);
     }
   }
 }
@@ -510,7 +518,7 @@ p.ed-area__summary {
 
 /* ---------- 03 selected publications (home only; bib.liquid stays shared) ---------- */
 
-.ed-pubs {
+.page-home .ed-pubs {
   margin-left: 25%;
 
   .publications {
@@ -647,6 +655,9 @@ p.ed-area__summary {
 
   a {
     color: var(--global-theme-color);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
 }
 
@@ -685,7 +696,7 @@ p.ed-area__summary {
     order: 2;
   }
 
-  .ed-pubs {
+  .page-home .ed-pubs {
     margin-left: 0;
   }
 
@@ -743,17 +754,17 @@ p.ed-area__summary {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .ed-pubs .publications ol.bibliography li .row {
+  .page-home .ed-pubs .publications ol.bibliography li .row {
     flex-wrap: wrap;
   }
 
-  .ed-pubs .publications ol.bibliography li .abbr {
+  .page-home .ed-pubs .publications ol.bibliography li .abbr {
     flex: 0 0 100%;
     max-width: 100%;
     margin-bottom: 4px;
   }
 
-  .ed-pubs .publications ol.bibliography li .row > div[id] {
+  .page-home .ed-pubs .publications ol.bibliography li .row > div[id] {
     flex: 0 0 100%;
   }
 }

@@ -7,7 +7,7 @@
 .thrust-transfers {
   --pp-radius: 4px;
   --pp-lead: var(--ed-role-lead); /* saturated green: reads apart from the grey participant role by hue */
-  --pp-part: color-mix(in srgb, var(--global-text-color) 60%, var(--global-bg-color));
+  --pp-part: var(--ed-role-part);
   --pp-muted: color-mix(in srgb, var(--global-text-color) 70%, var(--global-bg-color));
   --pp-grad: color-mix(in srgb, var(--global-text-color) 30%, var(--global-bg-color));
 }

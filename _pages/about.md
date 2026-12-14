@@ -20,8 +20,8 @@ hero:
 about_section:
   heading: From model to transfer
   read_further:
-    - { label: Academic CV, meta: PDF, url: /assets/pdf/cv_academic.pdf }
-    - { label: CV page, meta: /cv/, url: /cv/ }
+    - { label: Academic CV (PDF), meta: "", url: /assets/pdf/cv_academic.pdf }
+    - { label: CV, meta: /cv/, url: /cv/ }
     - { label: Projects, meta: /projects/, url: /projects/ }
     - { label: Publications, meta: /publications/, url: /publications/ }
   steps:
@@ -60,7 +60,10 @@ research:
     - thrust: heatpump
       topics:
         - { name: Heat pump systems, text: "Chemisorption and adsorption heat pumps, and high-temperature heat pumps (300 °C class)." }
-        - { name: Low-GWP refrigerant systems, text: "Next-generation refrigerant development, VLE measurement and equation of state development." }
+        - {
+            name: Low-GWP refrigerant systems,
+            text: "Next-generation eco-friendly refrigerant development, VLE measurement and equation of state development.",
+          }
     - thrust: software
       summary: Thermal performance prediction tools and cross-platform apps, including the KIMMPROP property app.
 
