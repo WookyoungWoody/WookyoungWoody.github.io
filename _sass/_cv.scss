@@ -240,3 +240,8 @@ ul.items li .item {
   overflow-wrap: break-word;
   word-wrap: break-word;
 }
+
+// Long emails and URLs in the CV tables wrap instead of widening a phone screen (17px body type, redesign phase 1).
+.table-cv td {
+  overflow-wrap: anywhere;
+}
