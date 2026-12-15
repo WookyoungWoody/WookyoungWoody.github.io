@@ -1,0 +1,60 @@
+{% comment %}
+  Publications reading index (redesign phase 2, option 3): count ledger, a sticky rail with a filter,
+  a journal/conference switch and per-year bars, and year running heads over the shared bib.liquid entries.
+  Counts come from _data/resume.yml, like the home page record. assets/js/publications-index.js does the rest.
+{% endcomment %}
+{% assign pubs = site.data.resume.publications %}
+{% assign proceedings = pubs | where_exp: 'p', "p.publisher contains 'Proceedings'" %}
+{% assign n_all = pubs | size %}
+{% assign n_conf = proceedings | size %}
+{% assign n_journal = n_all | minus: n_conf %}
+{% assign n_first = 0 %}
+{% for p in pubs %}
+  {% assign lead_author = p.summary | slice: 0, 14 %}
+  {% if lead_author == 'Kim, Wookyoung' %}{% assign n_first = n_first | plus: 1 %}{% endif %}
+{% endfor %}
+
+<div class="pubx">
+  <ul class="pubx-ledger">
+    <li>
+      <b>{{ n_all }}</b><span>publications</span>
+    </li>
+    <li>
+      <b>{{ n_journal }}</b><span>journal papers</span>
+    </li>
+    <li>
+      <b>{{ n_conf }}</b><span>conference proceedings</span>
+    </li>
+    <li>
+      <b>{{ n_first }}</b><span>as first author</span>
+    </li>
+  </ul>
+
+  <div class="pubx-grid">
+    <div class="pubx-main publications">
+      {% bibliography %}
+      <p class="pubx-empty" id="pubx-empty" hidden>No publications match the filter.</p>
+    </div>
+
+    <aside class="pubx-rail" aria-label="Filter publications">
+      <label class="pubx-field">
+        <span class="pubx-label">Filter</span>
+        <input type="search" id="pubx-q" placeholder="Title, author, journal or year" autocomplete="off">
+      </label>
+      <div class="pubx-types" role="group" aria-label="Publication type">
+        <button type="button" data-type="all" aria-pressed="true">All</button>
+        <button type="button" data-type="article" aria-pressed="false">Journal papers</button>
+        <button type="button" data-type="inproceedings" aria-pressed="false">Conference proceedings</button>
+      </div>
+      <div>
+        <p class="pubx-label">Papers per year</p>
+        <ol class="pubx-hist" id="pubx-hist"></ol>
+      </div>
+      <p class="pubx-shown">
+        <b id="pubx-shown">{{ n_all }}</b> of {{ n_all }} shown
+      </p>
+    </aside>
+  </div>
+</div>
+
+<script defer src="{{ '/assets/js/publications-index.js' | relative_url | bust_file_cache }}"></script>
