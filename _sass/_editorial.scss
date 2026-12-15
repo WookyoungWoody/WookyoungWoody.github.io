@@ -200,10 +200,9 @@ span.ed-roles__org {
 .ed-hero__panel {
   display: flex;
   flex-direction: column;
-  align-self: start;
+  justify-content: center;
   gap: 28px;
-  margin-top: 64px;
-  padding: 36px 36px 32px;
+  padding: 48px 36px;
   background: var(--ed-panel);
   color: var(--ed-on-panel);
 
