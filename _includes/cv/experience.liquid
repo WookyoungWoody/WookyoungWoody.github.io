@@ -75,7 +75,7 @@
             </h6>
           {% endif %}
 
-          {% if entry.highlights %}
+          {% if entry.highlights and include.hide_highlights != true %}
             <ul class="items">
               {% for item in entry.highlights %}
                 <li>

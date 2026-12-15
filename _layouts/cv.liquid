@@ -270,7 +270,8 @@ layout: default
             <h3 class="card-title font-weight-medium">Experience</h3>
             <div>
               {% assign entries = work %}
-              {% include cv/experience.liquid %}
+              {% comment %} Highlights stay in resume.yml for the PDF CVs; the web page shows role, place and dates only (owner, 2026-12-15). {% endcomment %}
+              {% include cv/experience.liquid hide_highlights=true %}
             </div>
           </div>
         {% endif %}
