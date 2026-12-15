@@ -1,0 +1,373 @@
+/*******************************************************************************
+ * Editorial reskin for the inner pages (site redesign phase 2, option 2: structure kept)
+ *
+ * Loaded after the al-folio partials. It changes look only: flat hairlines instead of
+ * cards and shadows, Newsreader headings, Inter labels, square tags instead of pills.
+ * Production notes: no calc() mixing var() with + or -, no attribute selector values
+ * with spaces (CSSminify2 and PurgeCSS run on deploy).
+ ******************************************************************************/
+
+/* ---------- page header (page.liquid and cv.liquid) ---------- */
+
+.post-header {
+  position: relative;
+  margin-bottom: 44px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  .post-title {
+    margin-bottom: 10px;
+    font-size: clamp(2.4rem, 4.4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .post-description {
+    max-width: 46em;
+    margin: 0;
+    font-size: 1.0625rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+// Running prose on inner pages (research-area detail pages) keeps a readable measure inside the wide container.
+.post > article > p,
+.post > article > ul,
+.post > article > ol,
+.post > article > blockquote {
+  max-width: 46em;
+}
+
+.post > article > h2 {
+  margin-top: 2.6rem;
+  padding-top: 18px;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 1.75rem;
+}
+
+/* ---------- publications (shared bib.liquid: /publications/, home, related papers) ---------- */
+
+.publications {
+  #bibsearch,
+  .bibsearch-form-input {
+    max-width: 24rem;
+    border: 0;
+    border-bottom: 1px solid var(--global-text-color);
+    border-radius: 0;
+    background: transparent;
+    padding: 6px 0;
+    font-size: 0.95rem;
+  }
+
+  h2.bibliography {
+    position: relative;
+    margin-top: 2.6rem;
+    padding-top: 16px;
+    border-top: 1px solid var(--global-divider-color);
+    color: var(--global-text-color);
+    font-family: var(--ed-serif);
+    font-size: 1.75rem;
+    font-weight: 500;
+    text-align: left;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 0;
+      width: 150px;
+      height: 5px;
+      background: var(--global-theme-color);
+    }
+  }
+
+  ol.bibliography {
+    padding: 0;
+
+    > li {
+      margin: 0;
+      padding: 22px 0;
+    }
+
+    > li + li {
+      border-top: 1px solid var(--global-divider-color);
+    }
+
+    li .row {
+      margin: 0;
+      flex-wrap: nowrap;
+    }
+
+    li .abbr {
+      flex: 0 0 5.5rem;
+      max-width: 5.5rem;
+      margin: 0;
+      padding: 3px 0 0;
+
+      abbr.badge {
+        width: auto !important;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        background: transparent !important;
+        box-shadow: none;
+        color: var(--global-text-color-light) !important;
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-align: left;
+
+        a {
+          color: inherit;
+          border-bottom: 0;
+        }
+      }
+
+      .preview {
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+
+    li .row > div[id] {
+      flex: 1 1 0%;
+      min-width: 0; // the hidden BibTeX <pre> would otherwise set a min-content width wider than the column
+      max-width: none;
+      padding: 0;
+    }
+
+    li .title {
+      margin-bottom: 6px;
+      font-family: var(--ed-serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    li .author {
+      font-size: 0.9375rem;
+
+      > em {
+        border-bottom: 0;
+        font-weight: 600;
+      }
+    }
+
+    li .periodical {
+      font-size: 0.9375rem;
+      color: var(--global-text-color-light);
+    }
+
+    li .links a.btn {
+      margin: 6px 18px 0 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      color: var(--global-theme-color);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: none;
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+
+      &:hover {
+        background: transparent;
+        color: var(--global-hover-color);
+      }
+    }
+
+    li div.abstract.hidden,
+    li div.award.hidden,
+    div.award.hidden {
+      border: 0;
+    }
+
+    li div.abstract.hidden.open,
+    li div.award.hidden.open,
+    div.award.hidden.open {
+      margin-top: 12px;
+      padding-left: 14px;
+      border-left: 2px solid var(--global-theme-color);
+    }
+
+    li .hidden p {
+      margin: 6px 0;
+      line-height: 1.6;
+      text-align: left;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .publications ol.bibliography li .row {
+    flex-wrap: wrap;
+  }
+
+  .publications ol.bibliography li .abbr {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .publications ol.bibliography li .row > div[id] {
+    flex: 0 0 100%;
+  }
+}
+
+/* ---------- projects ---------- */
+
+.project-portfolio,
+.pp-box,
+.thrust-projects,
+.thrust-transfers {
+  --pp-radius: 0;
+}
+
+.project-portfolio .pp-heading {
+  position: relative;
+  padding-top: 16px;
+  border-top: 1px solid var(--global-divider-color);
+  font-family: var(--ed-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 150px;
+    height: 5px;
+    background: var(--global-theme-color);
+  }
+}
+
+.pp-counts .pp-count {
+  border-color: var(--global-divider-color);
+  background: transparent;
+}
+
+.pp-count-num {
+  font-family: var(--ed-serif);
+}
+
+// The research-area cards stay visibly clickable (owner rule): hairline frame, lift on hover, no shadow.
+.thrust-card {
+  box-shadow: none;
+  border-color: var(--global-divider-color);
+
+  &:hover,
+  &:focus-within {
+    box-shadow: none;
+    border-color: var(--global-theme-color);
+  }
+
+  .thrust-title {
+    font-family: var(--ed-serif);
+    font-weight: 500;
+  }
+}
+
+.role-badge,
+.status-badge {
+  border-radius: 2px;
+}
+
+.status-active,
+.status-continuing,
+.status-completed {
+  background: transparent;
+  border: 1px solid var(--global-divider-color);
+}
+
+.status-active {
+  color: var(--global-theme-color);
+}
+
+.project-item {
+  box-shadow: none;
+
+  .project-name {
+    font-family: var(--ed-serif);
+    font-weight: 500;
+  }
+}
+
+/* ---------- cv ---------- */
+
+.cv {
+  .card {
+    margin-top: 0 !important;
+    padding: 0 !important;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .card + .card,
+  .anchor + .card {
+    margin-top: 44px !important;
+  }
+
+  .card-title {
+    position: relative;
+    margin-bottom: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--global-divider-color);
+    font-family: var(--ed-serif);
+    font-size: 1.75rem;
+    font-weight: 500;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 0;
+      width: 150px;
+      height: 5px;
+      background: var(--global-theme-color);
+    }
+  }
+
+  // Date badges (MDB danger-color-dark) become plain muted text. The selector repeats
+  // .card .list-group-item to outrank _components.scss, which fills them with the theme color.
+  .badge,
+  .card .list-group-item .badge {
+    background-color: transparent !important;
+    padding: 0;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+    color: var(--global-text-color-light) !important;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: none;
+    text-align: left;
+  }
+
+  .list-group-item {
+    background: transparent;
+    border-color: var(--global-divider-color);
+  }
+
+  table.table-cv td {
+    font-size: 0.9375rem;
+  }
+}
+
+#toc-sidebar {
+  .nav-link {
+    font-size: 0.8125rem;
+    color: var(--global-text-color-light);
+
+    &.active {
+      color: var(--global-theme-color);
+      font-weight: 600;
+    }
+  }
+}

@@ -413,99 +413,7 @@ p.ed-rail__text {
   color: var(--ed-on-panel-muted);
 }
 
-/* ---------- selected publications (home only; bib.liquid stays shared until phase 2) ---------- */
-
-.page-home .ed-pubs {
-  .publications {
-    margin-top: 0;
-  }
-
-  // Selectors repeat the shared .publications ol.bibliography li chain so they outrank _publications.scss.
-  .publications ol.bibliography {
-    padding: 0;
-
-    > li {
-      padding: 22px 0;
-      border-top: 1px solid var(--global-divider-color);
-    }
-
-    li .row {
-      margin: 0;
-      flex-wrap: nowrap;
-    }
-
-    li .abbr {
-      flex: 0 0 5.5rem;
-      max-width: 5.5rem;
-      margin: 0;
-      padding: 3px 0 0;
-
-      abbr.badge {
-        width: auto !important;
-        margin: 0;
-        padding: 0;
-        background: transparent !important;
-        box-shadow: none;
-        color: var(--global-text-color-light) !important;
-        font-family: "Inter", system-ui, sans-serif;
-        font-size: 0.8125rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        text-align: left;
-
-        a {
-          color: inherit;
-        }
-      }
-    }
-
-    li .row > div[id] {
-      flex: 1 1 0%;
-      min-width: 0; // the hidden BibTeX <pre> would otherwise set a min-content width wider than the column
-      max-width: none;
-      padding: 0;
-    }
-
-    li .title {
-      font-family: var(--ed-serif);
-      font-size: 1.2rem;
-      font-weight: 500;
-      line-height: 1.35;
-      margin-bottom: 6px;
-    }
-
-    li .author {
-      font-size: 0.9375rem;
-
-      > em {
-        border-bottom: 0;
-        font-weight: 600;
-      }
-    }
-
-    li .periodical {
-      font-size: 0.9375rem;
-      color: var(--global-text-color-light);
-    }
-
-    li .links a.btn {
-      margin: 6px 18px 0 0;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      color: var(--global-theme-color);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 0.25em;
-
-      &:hover {
-        background: transparent;
-        color: var(--global-hover-color);
-      }
-    }
-  }
-}
+/* ---------- selected publications: styled site-wide in _editorial_pages.scss ---------- */
 
 /* ---------- contact ---------- */
 
@@ -644,19 +552,5 @@ p.ed-rail__text {
 
   .ed-contact__body {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .page-home .ed-pubs .publications ol.bibliography li .row {
-    flex-wrap: wrap;
-  }
-
-  .page-home .ed-pubs .publications ol.bibliography li .abbr {
-    flex: 0 0 100%;
-    max-width: 100%;
-    margin-bottom: 4px;
-  }
-
-  .page-home .ed-pubs .publications ol.bibliography li .row > div[id] {
-    flex: 0 0 100%;
   }
 }
