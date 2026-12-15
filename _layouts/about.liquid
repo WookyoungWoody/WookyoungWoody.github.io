@@ -59,14 +59,14 @@ layout: default
             %}
           </div>
           <div class="ed-record-wrap">
-            <p class="ed-label ed-panel-label">Record</p>
+            <p class="ed-label ed-panel-label">Track record</p>
             <ul class="ed-record">
               <li>
                 <span class="ed-record__n">{{ n_tt }}</span><span class="ed-record__l">technology transfers to industry</span>
               </li>
               <li>
                 {% assign n_pat_all = n_patents | plus: n_us %}
-                <span class="ed-record__n">{{ n_pat_all }}</span><span class="ed-record__l">patents ({{ n_patents }} Korea, {{ n_us }} U.S.)</span>
+                <span class="ed-record__n">{{ n_pat_all }}</span><span class="ed-record__l">patents ({{ n_patents }} Korean, {{ n_us }} U.S.)</span>
               </li>
               <li>
                 <span class="ed-record__n">{{ n_journal }}</span><span class="ed-record__l">journal papers</span>
@@ -78,9 +78,7 @@ layout: default
           </div>
         </div>
         <p class="ed-panel-foot">
-          <a href="{{ '/assets/pdf/cv_academic.pdf' | relative_url }}"
-            >Each item is listed in the Academic CV (PDF) <span aria-hidden="true">&rarr;</span></a
-          >
+          <a href="{{ '/assets/pdf/cv_academic.pdf' | relative_url }}">Full list in the Academic CV (PDF) <span aria-hidden="true">&rarr;</span></a>
         </p>
       </aside>
     </div>
@@ -160,10 +158,7 @@ layout: default
         </div>
         <ul class="ed-contact__rows">
           {% if socials.scholar_userid %}
-            <li>
-              <span>Google Scholar</span
-              ><a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}">Profile <span aria-hidden="true">&rarr;</span></a>
-            </li>
+            <li><span>Google Scholar</span><a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}">Profile</a></li>
           {% endif %}
           {% if socials.orcid_id %}
             <li>
