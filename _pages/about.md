@@ -6,7 +6,7 @@ permalink: /
 description: Senior Researcher at KIMM and Associate Professor at UST, leading AI data center cooling R&D (DLC, immersion, jet impingement), with 10+ years in electronics cooling, two-phase heat transfer, and engineering software development.
 
 hero:
-  statement: I'm a thermal engineer specializing in data center and electronics cooling, with 10+ years of experience spanning two-phase heat transfer and liquid cooling for AI servers.
+  statement: I'm a thermal engineer specializing in data center and electronics cooling, with 10+ years in two-phase heat transfer. From microchannels to complete systems, I build and test the hardware and develop the software used to design it.
   roles:
     - title: Senior Researcher
       note: Since June 2021
@@ -23,7 +23,7 @@ about_section:
   steps:
     - step: Model
       gist: Design tools before hardware.
-      text: Thermal design software for single- and two-phase cold plates, CFD validated against test data, and an AI-based tool that automates direct liquid cooling system design.
+      text: Thermal design software for single- and two-phase cold plates, CFD validated against test data, system modeling for digital twins, and an AI-based tool that automates direct liquid cooling system design.
     - step: Build
       gist: Loops built in-house.
       text: Test loops for cold plates, immersion cooling, and heat exchangers; vacuum and thermal interface test rigs; and complete heat pump systems, including adsorption and low-GWP refrigerant cycles.
@@ -45,7 +45,7 @@ research:
     - thrust: heatpump
       summary: Chemisorption, adsorption, and 300 °C-class high-temperature heat pumps; low-GWP refrigerants, vapor-liquid equilibrium (VLE) measurement, and equation-of-state development.
     - thrust: software
-      summary: Thermal performance prediction tools and cross-platform apps.
+      summary: Thermal performance prediction tools, system modeling for digital twins, and a cross-platform thermophysical property app.
 
 contact:
   heading: Get in touch
